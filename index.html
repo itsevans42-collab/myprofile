@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evan Yeremia Putra Afindra | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#eaf9ff; --card:#fff; --text:#17324d; --muted:#607d91;
+    --primary:#00a8d6; --soft:#d7f5ff; --yellow:#ffe58f;
+    --pink:#ffcadd; --border:#17324d; --shadow:rgba(23,50,77,.15);
+}
+body.dark{
+    --bg:#081c28; --card:#102c3a; --text:#effcff; --muted:#abc8d5;
+    --primary:#42d5f5; --soft:#123f50; --yellow:#625629;
+    --pink:#593447; --border:#effcff; --shadow:rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%}
+body{font-family:"Comic Neue",cursive;background:var(--bg);color:var(--text);overflow:hidden;transition:.35s}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+
+.background-circle{position:fixed;border-radius:50%;z-index:-2;pointer-events:none}
+.circle-one{width:330px;height:330px;right:-120px;top:-160px;background:var(--soft)}
+.circle-two{width:280px;height:280px;left:-130px;bottom:-160px;background:var(--pink)}
+.circle-three{width:130px;height:130px;right:8%;top:40%;background:var(--yellow);opacity:.5}
+
+.navbar{position:fixed;top:15px;left:20px;display:flex;align-items:center;gap:8px;z-index:1000}
+.logo{
+    border:0;background:transparent;color:var(--primary);font-family:"Fredoka",sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:1px;padding:3px 5px;border-radius:8px
+}
+.logo:hover{background:var(--soft)}
+.logo span{color:var(--text)}
+.nav-divider{width:2px;height:13px;background:var(--text);opacity:.25}
+.page-counter{font:600 9px "Fredoka",sans-serif;color:var(--muted)}
+
+.theme-button{
+    position:fixed;right:18px;top:13px;width:40px;height:40px;border:3px solid var(--border);
+    border-radius:13px;background:var(--card);box-shadow:4px 4px 0 var(--border);z-index:1000
+}
+
+.top-menu{
+    position:fixed;top:48px;left:18px;width:190px;background:var(--card);border:3px solid var(--border);
+    border-radius:16px;padding:8px;box-shadow:6px 6px 0 var(--border);z-index:1100;
+    display:none
+}
+.top-menu.open{display:block}
+.top-menu button{
+    width:100%;text-align:left;border:0;background:transparent;color:var(--text);
+    padding:10px;border-radius:10px;font:600 12px "Fredoka",sans-serif
+}
+.top-menu button:hover{background:var(--soft)}
+
+.pages{width:100%;height:100vh;position:relative}
+.page{
+    position:absolute;inset:0;width:100%;height:100%;padding:80px 7% 75px;
+    overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(55px) rotate(1deg);
+    transition:.45s
+}
+.page.active{opacity:1;visibility:visible;transform:none}
+.page.previous{transform:translateX(-55px) rotate(-1deg)}
+.content{width:100%;max-width:1100px;min-height:100%;margin:auto}
+
+.section-label{
+    display:inline-block;padding:7px 13px;background:var(--yellow);border:2px solid var(--border);
+    border-radius:20px;font:700 10px "Fredoka",sans-serif;transform:rotate(-2deg);margin-bottom:15px
+}
+.section-title{font:700 clamp(40px,5vw,65px)/1 "Fredoka",sans-serif;margin-bottom:32px}
+.section-title span,.home-text h1 span{color:var(--primary);text-shadow:3px 3px 0 var(--soft)}
+.description{color:var(--muted);line-height:1.8;font-size:14px}
+
+.home-content{min-height:100%;display:flex;align-items:center;justify-content:space-between;gap:55px}
+.home-text{flex:1;max-width:650px}
+.home-badge{display:inline-block;padding:8px 14px;background:var(--pink);border:2px solid var(--border);border-radius:20px;font:700 10px "Fredoka";margin-bottom:20px}
+.home-text h1{font:700 clamp(43px,6vw,78px)/.9 "Fredoka";margin-bottom:23px}
+.home-subtitle{font:600 18px "Fredoka";color:var(--muted);margin-bottom:15px}
+.home-description{color:var(--muted);font-size:15px;line-height:1.8}
+
+.profile-wrapper{width:300px;height:300px;position:relative;flex-shrink:0}
+.profile-ring{
+    width:100%;height:100%;padding:8px;border-radius:48% 52% 50% 50%;background:var(--primary);
+    border:5px solid var(--border);box-shadow:9px 9px 0 var(--border);transform:rotate(3deg);
+    overflow:hidden;animation:floating 4s ease-in-out infinite
+}
+.profile-ring img{width:100%;height:100%;object-fit:cover;border:5px solid var(--card);border-radius:45% 55% 50% 50%;display:none}
+.profile-ring.has-photo img{display:block}
+.upload-text{
+    position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;
+    text-align:center;background:var(--soft);color:var(--text);border-radius:45% 55% 50% 50%;
+    font:700 15px "Fredoka";cursor:pointer
+}
+.profile-ring.has-photo .upload-text{display:none}
+.profile-label{
+    position:absolute;right:-18px;bottom:15px;padding:9px 16px;background:var(--yellow);
+    border:3px solid var(--border);border-radius:20px;font:700 11px "Fredoka";box-shadow:4px 4px 0 var(--border)
+}
+@keyframes floating{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(1deg) translateY(-9px)}}
+
+.main-button,.nav-button{
+    padding:11px 16px;background:var(--primary);color:white;border:3px solid var(--border);
+    border-radius:13px;font:700 10px "Fredoka";box-shadow:4px 4px 0 var(--border);transition:.2s
+}
+.main-button{margin-top:25px}
+.main-button:hover,.nav-button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--border)}
+
+.card{background:var(--card);border:3px solid var(--border);border-radius:22px;padding:27px;box-shadow:7px 7px 0 var(--border)}
+.card-title{color:var(--primary);font:700 22px "Fredoka";margin-bottom:20px}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.info-list{display:grid;grid-template-columns:135px 1fr;gap:14px;font-size:14px}
+.info-list strong{font-family:"Fredoka"}
+.info-list span{color:var(--muted)}
+
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.skill-card:nth-child(1){transform:rotate(-1deg)} .skill-card:nth-child(2){transform:rotate(1deg)} .skill-card:nth-child(3){transform:rotate(-1deg)}
+.skill-icon{font-size:45px;margin-bottom:15px}.skill-card h2{color:var(--primary);font:700 22px "Fredoka";margin-bottom:10px}
+.skill-card p,.skill-list li{color:var(--muted);font-size:13px;line-height:1.7}
+.skill-list{list-style:none;margin-top:15px}.skill-list li{padding:7px 0;border-bottom:2px dashed var(--soft)}
+.skill-list li::before{content:"★ ";color:var(--primary)}
+
+.experience-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.experience-card{padding:0;overflow:hidden}
+.experience-photo{width:100%;height:220px;background:var(--soft);overflow:hidden;border-bottom:3px solid var(--border);position:relative}
+.experience-photo img{width:100%;height:100%;object-fit:cover;display:none}
+.experience-photo.has-photo img{display:block}
+.experience-upload{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+    gap:5px;background:var(--soft);color:var(--text);font:700 14px "Fredoka";cursor:pointer
+}
+.experience-photo.has-photo .experience-upload{display:none}
+.experience-text{padding:22px}.experience-text h2{color:var(--primary);font:700 21px "Fredoka";margin-bottom:11px}
+.experience-text p{color:var(--muted);font-size:14px;line-height:1.75}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.project-icon{height:140px;display:flex;align-items:center;justify-content:center;background:var(--soft);border:3px solid var(--border);border-radius:18px;font-size:55px;margin-bottom:20px}
+.project-card h2{color:var(--primary);font:700 20px "Fredoka";margin-bottom:10px}.project-card p{color:var(--muted);font-size:13px;line-height:1.7}
+.tag{display:inline-block;margin:13px 3px 0 0;padding:6px 10px;background:var(--yellow);border:2px solid var(--border);border-radius:15px;font:700 9px "Fredoka"}
+
+.music-container{min-height:100%;display:flex;align-items:center;justify-content:center}
+.music-card{width:100%;max-width:850px;text-align:center;padding:45px 40px}
+.music-icon{font-size:70px;animation:musicBounce 1.4s ease-in-out infinite}
+@keyframes musicBounce{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
+.music-card h2{color:var(--primary);font:700 28px "Fredoka";margin-bottom:15px}.music-card p{color:var(--muted);line-height:1.9;font-size:15px}
+
+.navigation{position:fixed;right:22px;bottom:18px;display:flex;gap:9px;z-index:1000}
+.nav-button{background:var(--card);color:var(--text);padding:9px 14px}.nav-button:disabled{opacity:.3;cursor:default}
+.keyboard-info{position:fixed;left:20px;bottom:20px;color:var(--muted);font-size:9px;z-index:1000}
+kbd{padding:3px 6px;background:var(--card);border:2px solid var(--border);border-radius:6px}
+
+.modal{
+    position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;
+    padding:20px;z-index:2000
+}
+.modal.open{display:flex}
+.editor{
+    width:min(760px,100%);max-height:90vh;overflow-y:auto;background:var(--card);color:var(--text);
+    border:3px solid var(--border);border-radius:22px;box-shadow:9px 9px 0 var(--border);padding:25px
+}
+.editor-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.editor-head h2{font:700 24px "Fredoka"}
+.close-btn{border:3px solid var(--border);background:var(--pink);border-radius:10px;padding:7px 10px}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
+.field label{font:700 11px "Fredoka"}
+.field input,.field textarea{
+    width:100%;border:2px solid var(--border);border-radius:10px;padding:9px;background:var(--card);
+    color:var(--text);outline:none
+}
+.field textarea{min-height:95px;resize:vertical}
+.editor-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.secondary-button{padding:10px 14px;background:var(--soft);color:var(--text);border:3px solid var(--border);border-radius:11px;font:700 10px "Fredoka"}
+.file-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.file-row input{padding:5px}
+
+@media(max-width:900px){
+    .home-content{flex-direction:column-reverse;justify-content:center;text-align:center;gap:30px}
+    .home-description{margin:auto}.profile-wrapper{width:230px;height:230px}
+    .about-grid,.skills-grid,.experience-grid,.portfolio-grid{grid-template-columns:1fr}
+    .skill-card:nth-child(1),.skill-card:nth-child(2),.skill-card:nth-child(3){transform:none}
+}
+@media(max-width:550px){
+    .navbar{left:12px;top:11px}.theme-button{right:10px;top:9px;width:36px;height:36px}
+    .page{padding:68px 6% 75px}.info-list{grid-template-columns:1fr;gap:4px}
+    .keyboard-info{display:none}.navigation{right:10px;bottom:10px}.editor-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="background-circle circle-one"></div>
+<div class="background-circle circle-two"></div>
+<div class="background-circle circle-three"></div>
+
+<header class="navbar">
+    <button class="logo" onclick="toggleTopMenu()">EVAN<span>.</span></button>
+    <div class="nav-divider"></div>
+    <div class="page-counter" id="pageCounter">01 / 06</div>
+</header>
+
+<div class="top-menu" id="topMenu">
+    <button onclick="openEditor()">✏️ Edit Profil</button>
+    <button onclick="toggleTheme(); closeTopMenu()">🌙 Ganti Tema</button>
+    <button onclick="resetData()">🔄 Reset Data</button>
+</div>
+
+<button class="theme-button" id="themeButton" onclick="toggleTheme()">🌙</button>
+
+<main class="pages">
+
+<section class="page active">
+<div class="content home-content">
+<div class="home-text">
+    <div class="home-badge">✨ MY PROFILE</div>
+    <h1><span id="homeName">EVAN YEREMIA PUTRA AFINDRA</span></h1>
+    <div class="home-subtitle" id="homeSubtitle">💻 Programmer • 🎨 Multimedia • 🎵 Musik • 🏕️ Adventure</div>
+    <p class="home-description" id="homeIntro">Hai! 👋<br><br>Selamat datang di website portfolio pribadi saya.</p>
+    <button class="main-button" onclick="goToPage(1)">Yuk, Kenalan! →</button>
+</div>
+<div class="profile-wrapper">
+    <div class="profile-ring" id="profileRing">
+        <img id="profileImage" alt="Foto Profil">
+        <label class="upload-text" for="profileUpload">📷<br>Pilih Foto</label>
+        <input id="profileUpload" type="file" accept="image/*" hidden>
+    </div>
+    <div class="profile-label" id="profileLabel">XI RPL ⭐</div>
+</div>
+</div>
+</section>
+
+<section class="page">
+<div class="content">
+    <div class="section-label">👋 ABOUT ME</div>
+    <h1 class="section-title">Tentang <span>Saya</span></h1>
+    <div class="about-grid">
+        <div class="card">
+            <h2 class="card-title">🪪 Identitas Diri</h2>
+            <div class="info-list">
+                <strong>Nama</strong><span id="nameText"></span>
+                <strong>Sekolah</strong><span id="schoolText"></span>
+                <strong>Kelas</strong><span id="classText"></span>
+                <strong>Jurusan</strong><span id="majorText"></span>
+                <strong>Tempat Lahir</strong><span id="birthPlaceText"></span>
+                <strong>Tanggal Lahir</strong><span id="birthDateText"></span>
+            </div>
+        </div>
+        <div class="card">
+            <h2 class="card-title">🌟 Tentang Saya</h2>
+            <p class="description" id="aboutText"></p>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="page">
+<div class="content">
+    <div class="section-label">🧠 MY SKILLS</div>
+    <h1 class="section-title">Kemampuan <span>Saya</span></h1>
+    <div class="skills-grid">
+        <div class="card skill-card">
+            <div class="skill-icon">💻</div><h2>Programming</h2>
+            <p id="programmingSkillDesc"></p><ul class="skill-list" id="programmingList"></ul>
+        </div>
+        <div class="card skill-card">
+            <div class="skill-icon">🎨</div><h2>Multimedia</h2>
+            <p id="multimediaSkillDesc"></p><ul class="skill-list" id="multimediaList"></ul>
+        </div>
+        <div class="card skill-card">
+            <div class="skill-icon">🎵</div><h2>Musik</h2>
+            <p id="musicSkillDesc"></p><ul class="skill-list" id="musicList"></ul>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="page">
+<div class="content">
+    <div class="section-label">🚀 MY EXPERIENCE</div>
+    <h1 class="section-title">Pengalaman <span>Saya</span></h1>
+    <div class="experience-grid">
+
+        <div class="card experience-card">
+            <div class="experience-photo" id="photoPramuka">
+                <img id="imagePramuka" alt="Pramuka">
+                <label class="experience-upload" for="uploadPramuka">📷<br>Pilih Foto</label>
+                <input id="uploadPramuka" type="file" accept="image/*" hidden>
+            </div>
+            <div class="experience-text"><h2>⛺ Kegiatan Pramuka</h2><p id="pramukaText"></p></div>
+        </div>
+
+        <div class="card experience-card">
+            <div class="experience-photo" id="photoAdventure">
+                <img id="imageAdventure" alt="Adventure">
+                <label class="experience-upload" for="uploadAdventure">📷<br>Pilih Foto</label>
+                <input id="uploadAdventure" type="file" accept="image/*" hidden>
+            </div>
+            <div class="experience-text"><h2>🏕️ Adventure & Petualangan</h2><p id="adventureText"></p></div>
+        </div>
+
+        <div class="card experience-card">
+            <div class="experience-photo" id="photoProgramming">
+                <img id="imageProgramming" alt="Programming">
+                <label class="experience-upload" for="uploadProgramming">📷<br>Pilih Foto</label>
+                <input id="uploadProgramming" type="file" accept="image/*" hidden>
+            </div>
+            <div class="experience-text"><h2>💻 Kegiatan Programming</h2><p id="programmingText"></p></div>
+        </div>
+
+        <div class="card experience-card">
+            <div class="experience-photo" id="photoMusik">
+                <img id="imageMusik" alt="Musik">
+                <label class="experience-upload" for="uploadMusik">📷<br>Pilih Foto</label>
+                <input id="uploadMusik" type="file" accept="image/*" hidden>
+            </div>
+            <div class="experience-text"><h2>🎸 Musik</h2><p id="musikExperienceText"></p></div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<section class="page">
+<div class="content">
+    <div class="section-label">🛠️ MY PORTFOLIO</div>
+    <h1 class="section-title">Portofolio <span>Saya</span></h1>
+    <div class="portfolio-grid">
+        <div class="card project-card"><div class="project-icon">🎵</div><h2>Aplikasi Musik</h2><p id="appMusicText"></p><span class="tag">MUSIC</span><span class="tag">APP</span><span class="tag">PROGRAMMING</span></div>
+        <div class="card project-card"><div class="project-icon">📷</div><h2>Multimedia</h2><p id="multimediaProjectText"></p><span class="tag">DESIGN</span><span class="tag">EDITING</span></div>
+        <div class="card project-card"><div class="project-icon">🎸</div><h2>Music Activity</h2><p id="musicProjectText"></p><span class="tag">MUSIC</span><span class="tag">PERFORMANCE</span></div>
+        <div class="card project-card"><div class="project-icon">🏕️</div><h2>Adventure Activity</h2><p id="adventureProjectText"></p><span class="tag">ADVENTURE</span><span class="tag">OUTDOOR</span></div>
+    </div>
+</div>
+</section>
+
+<section class="page">
+<div class="content music-container">
+    <div class="card music-card">
+        <div class="music-icon">⭐</div>
+        <div class="section-label">💭 MY IMPRESSION</div>
+        <h1 class="section-title">Kesan-<span>Kesan</span></h1>
+        <p id="impressionText"></p>
+        <button class="main-button" onclick="goToPage(0)">🏠 Kembali ke Awal</button>
+    </div>
+</div>
+</section>
+
+</main>
+
+<div class="keyboard-info"><kbd>←</kbd> <kbd>→</kbd> pindah halaman &nbsp; <kbd>HOME</kbd> awal &nbsp; <kbd>END</kbd> akhir</div>
+<div class="navigation">
+    <button class="nav-button" id="prevButton" onclick="previousPage()">← PREVIOUS</button>
+    <button class="nav-button" id="nextButton" onclick="nextPage()">NEXT →</button>
+</div>
+
+<div class="modal" id="editorModal">
+<div class="editor">
+    <div class="editor-head"><h2>✏️ Edit Profil Website</h2><button class="close-btn" onclick="closeEditor()">✕</button></div>
+
+    <div class="editor-grid">
+        <div class="field full"><label>📷 Foto Profil</label><div class="file-row"><input id="editProfilePhoto" type="file" accept="image/*"><button class="secondary-button" onclick="removePhoto('profile')">Hapus Foto</button></div></div>
+
+        <div class="field"><label>Nama</label><input id="editName"></div>
+        <div class="field"><label>Sekolah</label><input id="editSchool"></div>
+        <div class="field"><label>Kelas</label><input id="editClass"></div>
+        <div class="field"><label>Jurusan</label><input id="editMajor"></div>
+        <div class="field"><label>Tempat Lahir</label><input id="editBirthPlace"></div>
+        <div class="field"><label>Tanggal Lahir</label><input id="editBirthDate"></div>
+        <div class="field full"><label>Deskripsi Tentang Saya</label><textarea id="editAbout"></textarea></div>
+
+        <div class="field full"><label>Deskripsi Programming</label><textarea id="editProgrammingDesc"></textarea></div>
+        <div class="field full"><label>Kemampuan Programming (satu per baris)</label><textarea id="editProgrammingList"></textarea></div>
+        <div class="field full"><label>Deskripsi Multimedia</label><textarea id="editMultimediaDesc"></textarea></div>
+        <div class="field full"><label>Kemampuan Multimedia (satu per baris)</label><textarea id="editMultimediaList"></textarea></div>
+        <div class="field full"><label>Deskripsi Musik</label><textarea id="editMusicDesc"></textarea></div>
+        <div class="field full"><label>Kemampuan Musik (satu per baris)</label><textarea id="editMusicList"></textarea></div>
+
+        <div class="field full"><label>⛺ Kegiatan Pramuka</label><textarea id="editPramuka"></textarea></div>
+        <div class="field full"><label>🏕️ Kegiatan Adventure</label><textarea id="editAdventure"></textarea></div>
+        <div class="field full"><label>💻 Kegiatan Programming</label><textarea id="editProgramming"></textarea></div>
+        <div class="field full"><label>🎸 Kegiatan Musik</label><textarea id="editMusikExperience"></textarea></div>
+
+        <div class="field full"><label>🎵 Aplikasi Musik</label><textarea id="editAppMusic"></textarea></div>
+        <div class="field full"><label>📷 Multimedia Project</label><textarea id="editMultimediaProject"></textarea></div>
+        <div class="field full"><label>🎸 Music Activity Project</label><textarea id="editMusicProject"></textarea></div>
+        <div class="field full"><label>🏕️ Adventure Activity Project</label><textarea id="editAdventureProject"></textarea></div>
+        <div class="field full"><label>💭 Kesan-Kesan</label><textarea id="editImpression"></textarea></div>
+
+        <div class="field full"><label>📸 Foto Kegiatan</label></div>
+        <div class="field"><label>Pramuka</label><input id="editPramukaPhoto" type="file" accept="image/*"></div>
+        <div class="field"><label>Adventure</label><input id="editAdventurePhoto" type="file" accept="image/*"></div>
+        <div class="field"><label>Programming</label><input id="editProgrammingPhoto" type="file" accept="image/*"></div>
+        <div class="field"><label>Musik</label><input id="editMusikPhoto" type="file" accept="image/*"></div>
+    </div>
+
+    <div class="editor-actions">
+        <button class="secondary-button" onclick="closeEditor()">Batal</button>
+        <button class="main-button" style="margin:0" onclick="saveProfile()">💾 Simpan Perubahan</button>
+    </div>
+</div>
+</div>
+
+<script>
+const defaultData = {
+    name:"EVAN YEREMIA PUTRA AFINDRA",
+    school:"SMK Antartika Sidoarjo",
+    className:"XI RPL",
+    major:"Rekayasa Perangkat Lunak",
+    birthPlace:"Sidoarjo, Jawa Timur",
+    birthDate:"5 Agustus 2009",
+    about:"Halo! Saya Evan Yeremia Putra Afindra.<br><br>Saya merupakan siswa SMK Antartika Sidoarjo dari jurusan Rekayasa Perangkat Lunak.<br><br>Saya tertarik dengan dunia teknologi, terutama programming dan multimedia.<br><br>Selain teknologi, saya juga menyukai dunia musik dan kegiatan adventure.<br><br>Saya senang mencoba hal baru, membuat project, mengikuti kegiatan, serta terus mengembangkan kemampuan yang saya miliki.",
+    programmingDesc:"Saya tertarik mempelajari programming dan membuat berbagai project digital.",
+    programmingList:["HTML & CSS","JavaScript","Python","Problem Solving","Membuat Aplikasi"],
+    multimediaDesc:"Saya menyukai dunia multimedia, visual, desain, dan berbagai kegiatan kreatif.",
+    multimediaList:["Photo Editing","Video Editing","Desain Visual","Digital Creativity","Content Creation"],
+    musicDesc:"Musik menjadi salah satu bidang yang saya sukai dan terus saya kembangkan.",
+    musicList:["Musik","Latihan Musik","Penampilan Musik","Kerja Sama Tim","Kreativitas"],
+    pramuka:"Mengikuti berbagai kegiatan Pramuka yang memberikan pengalaman mengenai kerja sama, kedisiplinan, tanggung jawab, dan kemandirian.<br><br>Kegiatan ini juga mengajarkan saya untuk mampu bekerja sama dan beradaptasi dengan lingkungan.",
+    adventure:"Memiliki ketertarikan terhadap kegiatan adventure dan aktivitas luar ruangan.<br><br>Kegiatan petualangan memberikan pengalaman untuk mengenal alam, melatih keberanian, ketahanan, kerja sama, dan kemampuan menghadapi berbagai situasi.<br><br>Bagi saya, adventure bukan hanya tentang perjalanan, tetapi juga tentang pengalaman dan cerita yang didapat selama perjalanan.",
+    programming:"Melakukan berbagai kegiatan belajar programming, membuat project, mencoba coding, dan mengembangkan kemampuan dalam membuat aplikasi serta menyelesaikan masalah dengan logika pemrograman.",
+    musikExperience:"Memiliki pengalaman dalam kegiatan musik, baik dalam latihan maupun berbagai kegiatan.<br><br>Musik menjadi salah satu bidang yang saya sukai dan terus saya kembangkan.<br><br>Melalui musik, saya juga belajar mengenai kerja sama, konsistensi, kreativitas, dan keberanian untuk tampil.",
+    appMusic:"Membuat aplikasi musik digital sebagai project untuk mengembangkan kemampuan programming dan membuat tampilan aplikasi yang interaktif.",
+    multimediaProject:"Membuat karya yang berhubungan dengan desain, foto, video, editing, dan kreativitas visual.",
+    musicProject:"Dokumentasi dan pengalaman dari kegiatan musik serta penampilan dalam berbagai kegiatan.",
+    adventureProject:"Pengalaman dari kegiatan adventure, aktivitas luar ruangan, eksplorasi, dan kegiatan bersama.",
+    impression:"Membuat portfolio ini menjadi salah satu pengalaman yang menarik bagi saya.<br><br>Dari proses belajar programming, membuat website, mencoba berbagai project, hingga mengikuti berbagai kegiatan, saya mendapatkan banyak pengalaman baru.<br><br>Saya berharap dapat terus belajar, berkembang, dan mencoba hal-hal baru di masa depan.<br><br>Terima kasih sudah mengunjungi portfolio saya! 👋"
+};
+
+let data = JSON.parse(localStorage.getItem("evanPortfolioData") || "null") || {...defaultData};
+
+function $(id){return document.getElementById(id)}
+function saveData(){localStorage.setItem("evanPortfolioData",JSON.stringify(data))}
+function renderList(id,items){
+    $(id).innerHTML="";
+    items.forEach(x=>{const li=document.createElement("li");li.textContent=x;$(id).appendChild(li)})
+}
+function render(){
+    $("homeName").textContent=data.name;
+    $("nameText").textContent=data.name;
+    $("schoolText").textContent=data.school;
+    $("classText").textContent=data.className;
+    $("majorText").textContent=data.major;
+    $("birthPlaceText").textContent=data.birthPlace;
+    $("birthDateText").textContent=data.birthDate;
+    $("profileLabel").textContent="Evan ⭐";
+    $("aboutText").innerHTML=data.about;
+
+    $("programmingSkillDesc").textContent=data.programmingDesc;
+    $("multimediaSkillDesc").textContent=data.multimediaDesc;
+    $("musicSkillDesc").textContent=data.musicDesc;
+    renderList("programmingList",data.programmingList);
+    renderList("multimediaList",data.multimediaList);
+    renderList("musicList",data.musicList);
+
+    $("pramukaText").innerHTML=data.pramuka;
+    $("adventureText").innerHTML=data.adventure;
+    $("programmingText").innerHTML=data.programming;
+    $("musikExperienceText").innerHTML=data.musikExperience;
+    $("appMusicText").textContent=data.appMusic;
+    $("multimediaProjectText").textContent=data.multimediaProject;
+    $("musicProjectText").textContent=data.musicProject;
+    $("adventureProjectText").textContent=data.adventureProject;
+    $("impressionText").innerHTML=data.impression;
+}
+
+function toggleTopMenu(){$("topMenu").classList.toggle("open")}
+function closeTopMenu(){$("topMenu").classList.remove("open")}
+document.addEventListener("click",e=>{
+    if(!e.target.closest(".navbar") && !e.target.closest(".top-menu")) closeTopMenu();
+});
+
+const pages=document.querySelectorAll(".page");
+let currentPage=0;
+function showPage(i){
+    i=Math.max(0,Math.min(i,pages.length-1));
+    pages.forEach((p,n)=>{p.classList.remove("active","previous");if(n<i)p.classList.add("previous")});
+    pages[i].classList.add("active");currentPage=i;
+    $("pageCounter").textContent=String(i+1).padStart(2,"0")+" / "+String(pages.length).padStart(2,"0");
+    $("prevButton").disabled=i===0;
+    $("nextButton").textContent=i===pages.length-1?"FINISH ✓":"NEXT →";
+}
+function goToPage(i){showPage(i)}
+function nextPage(){showPage(currentPage===pages.length-1?0:currentPage+1)}
+function previousPage(){if(currentPage>0)showPage(currentPage-1)}
+
+document.addEventListener("keydown",e=>{
+    if($("editorModal").classList.contains("open")) return;
+    if(e.key==="ArrowRight") nextPage();
+    if(e.key==="ArrowLeft") previousPage();
+    if(e.key==="Home") showPage(0);
+    if(e.key==="End") showPage(pages.length-1);
+});
+
+function updateThemeIcon(){
+    $("themeButton").textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+}
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+    localStorage.setItem("portfolioTheme",document.body.classList.contains("dark")?"dark":"light");
+    updateThemeIcon();
+}
+
+function fillEditor(){
+    const map={
+        editName:"name",editSchool:"school",editClass:"className",editMajor:"major",
+        editBirthPlace:"birthPlace",editBirthDate:"birthDate",editAbout:"about",
+        editProgrammingDesc:"programmingDesc",editMultimediaDesc:"multimediaDesc",editMusicDesc:"musicDesc",
+        editPramuka:"pramuka",editAdventure:"adventure",editProgramming:"programming",
+        editMusikExperience:"musikExperience",editAppMusic:"appMusic",editMultimediaProject:"multimediaProject",
+        editMusicProject:"musicProject",editAdventureProject:"adventureProject",editImpression:"impression"
+    };
+    Object.entries(map).forEach(([id,key])=>$(id).value=data[key]);
+    $("editProgrammingList").value=data.programmingList.join("\n");
+    $("editMultimediaList").value=data.multimediaList.join("\n");
+    $("editMusicList").value=data.musicList.join("\n");
+}
+function openEditor(){closeTopMenu();fillEditor();$("editorModal").classList.add("open")}
+function closeEditor(){$("editorModal").classList.remove("open")}
+
+function saveProfile(){
+    const get=id=>$(id).value.trim();
+    data.name=get("editName");data.school=get("editSchool");data.className=get("editClass");
+    data.major=get("editMajor");data.birthPlace=get("editBirthPlace");data.birthDate=get("editBirthDate");
+    data.about=get("editAbout").replace(/\n/g,"<br>");
+    data.programmingDesc=get("editProgrammingDesc");data.multimediaDesc=get("editMultimediaDesc");data.musicDesc=get("editMusicDesc");
+    data.programmingList=get("editProgrammingList").split("\n").map(x=>x.trim()).filter(Boolean);
+    data.multimediaList=get("editMultimediaList").split("\n").map(x=>x.trim()).filter(Boolean);
+    data.musicList=get("editMusicList").split("\n").map(x=>x.trim()).filter(Boolean);
+    data.pramuka=get("editPramuka").replace(/\n/g,"<br>");
+    data.adventure=get("editAdventure").replace(/\n/g,"<br>");
+    data.programming=get("editProgramming").replace(/\n/g,"<br>");
+    data.musikExperience=get("editMusikExperience").replace(/\n/g,"<br>");
+    data.appMusic=get("editAppMusic");data.multimediaProject=get("editMultimediaProject");
+    data.musicProject=get("editMusicProject");data.adventureProject=get("editAdventureProject");
+    data.impression=get("editImpression").replace(/\n/g,"<br>");
+    saveData();render();processEditorPhotos();closeEditor();alert("Perubahan berhasil disimpan! ✅");
+}
+
+function processEditorPhotos(){
+    const files=[
+        ["editProfilePhoto","profileRing","profileImage","evanProfilePhoto"],
+        ["editPramukaPhoto","photoPramuka","imagePramuka","evanPramukaPhoto"],
+        ["editAdventurePhoto","photoAdventure","imageAdventure","evanAdventurePhoto"],
+        ["editProgrammingPhoto","photoProgramming","imageProgramming","evanProgrammingPhoto"],
+        ["editMusikPhoto","photoMusik","imageMusik","evanMusikPhoto"]
+    ];
+    files.forEach(([input,box,img,key])=>{
+        const file=$(input).files[0];
+        if(!file)return;
+        const reader=new FileReader();
+        reader.onload=e=>{
+            localStorage.setItem(key,e.target.result);
+            applyPhoto(box,img,key);
+        };
+        reader.readAsDataURL(file);
+    });
+}
+function applyPhoto(box,img,key){
+    const src=localStorage.getItem(key);
+    if(!src)return;
+    $(img).src=src;$(box).classList.add("has-photo");
+}
+function removePhoto(type){
+    const map={profile:["profileRing","profileImage","evanProfilePhoto"]};
+    const [box,img,key]=map[type]||[];
+    if(!key)return;
+    localStorage.removeItem(key);$(box).classList.remove("has-photo");$(img).removeAttribute("src");
+}
+function setupPhoto(input,box,img,key){
+    $(input).addEventListener("change",()=>{
+        const file=$(input).files[0];if(!file)return;
+        const reader=new FileReader();
+        reader.onload=e=>{
+            localStorage.setItem(key,e.target.result);
+            applyPhoto(box,img,key);
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+setupPhoto("profileUpload","profileRing","profileImage","evanProfilePhoto");
+setupPhoto("uploadPramuka","photoPramuka","imagePramuka","evanPramukaPhoto");
+setupPhoto("uploadAdventure","photoAdventure","imageAdventure","evanAdventurePhoto");
+setupPhoto("uploadProgramming","photoProgramming","imageProgramming","evanProgrammingPhoto");
+setupPhoto("uploadMusik","photoMusik","imageMusik","evanMusikPhoto");
+
+function resetData(){
+    if(!confirm("Reset semua isi website dan foto ke data awal?"))return;
+    localStorage.removeItem("evanPortfolioData");
+    ["evanProfilePhoto","evanPramukaPhoto","evanAdventurePhoto","evanProgrammingPhoto","evanMusikPhoto"].forEach(k=>localStorage.removeItem(k));
+    data={...defaultData,programmingList:[...defaultData.programmingList],multimediaList:[...defaultData.multimediaList],musicList:[...defaultData.musicList]};
+    render();
+    ["profileRing","photoPramuka","photoAdventure","photoProgramming","photoMusik"].forEach(id=>$(id).classList.remove("has-photo"));
+    ["profileImage","imagePramuka","imageAdventure","imageProgramming","imageMusik"].forEach(id=>$(id).removeAttribute("src"));
+    closeTopMenu();
+}
+
+const savedTheme=localStorage.getItem("portfolioTheme");
+if(savedTheme==="dark")document.body.classList.add("dark");
+render();updateThemeIcon();showPage(0);
+
+["profile","pramuka","adventure","programming","musik"].forEach(type=>{
+    const map={
+        profile:["profileRing","profileImage","evanProfilePhoto"],
+        pramuka:["photoPramuka","imagePramuka","evanPramukaPhoto"],
+        adventure:["photoAdventure","imageAdventure","evanAdventurePhoto"],
+        programming:["photoProgramming","imageProgramming","evanProgrammingPhoto"],
+        musik:["photoMusik","imageMusik","evanMusikPhoto"]
+    }[type];
+    applyPhoto(map[0],map[1],map[2]);
+});
+</script>
+</body>
+</html>
